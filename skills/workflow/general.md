@@ -142,6 +142,8 @@ Finder (`open <folder>`) in the same reply. A chat link cannot open Finder from 
 - Opening the file instead of the folder that holds it
 - Opening a folder the Designer did not get output in
 - Opening a folder with no numbered questions about what is in it in the same reply
+- Handing over or discussing output without running `open` on its folder in that same reply, even when it was opened before and may still be open
+- Mentioning output, or opening its folder, in a reply that is about something else, such as a commit or a push
 
 ---
 

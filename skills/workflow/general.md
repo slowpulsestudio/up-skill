@@ -147,6 +147,18 @@ Finder (`open <folder>`) in the same reply. A chat link cannot open Finder from 
 
 ---
 
+**A finished plugin build is handed over with the test line**
+When a plugin has been built and installed and the Designer has not yet tested it, the reply says exactly: "Time to test the VST3 in your DAW! (If it was already open, fully restart it — a rebuilt plugin can stay stale in a running host otherwise.)" Anything that pushes that line out is a failed reply.
+
+**A failed response looks like:**
+- Finishing a change, a commit or a push while an installed plugin is untested, without saying the test line
+- Answering "what's next" with a list of ideas or questions while an installed plugin is untested, instead of saying the test line
+- Saying the test line only after the Designer has asked for it, or asked why it was missing
+- Changing the wording of the test line
+- Saying the test line about a plugin that has not been built and installed
+
+---
+
 **Package manager**
 Always use pnpm. Never suggest npm, yarn, npx, or any other package manager.
 

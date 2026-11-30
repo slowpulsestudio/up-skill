@@ -116,6 +116,35 @@ The Designer is a Senior Product Designer, not a developer, with limited coding 
 
 ---
 
+**A reply succeeds when the Designer can answer it in seconds**
+The reply is a short account of what was done and, if anything is needed from the Designer, numbered
+questions. Anything else is a failed reply, however accurate it is.
+
+**A failed response looks like:**
+- Asking a question that is not numbered
+- Bundling several questions into one numbered line, including any "X, or Y?", "X, and is Y?" or "does X and is Y" form: a one-word answer to it must mean exactly one thing
+- Asking a question again, in new words, after the Designer has answered it, instead of acting on the answer
+- Asking a question before the fix the Designer has just asked for is in place for good, in the instruction files, not just for this one reply
+- Giving a report, headed sections or a list of findings instead of a short account of what was done
+- Taking more than two lines to say what was done
+- Asking for something that is not needed yet
+- Making the Designer ask for a shorter version
+
+---
+
+**Output is handed over open in Finder**
+Renders, videos, pictures, sounds and any other output are handed over by opening their folder in
+Finder (`open <folder>`) in the same reply. A chat link cannot open Finder from the VS Code panel.
+
+**A failed response looks like:**
+- Handing over output with no Finder window open on its folder
+- Giving only a link or a path to output instead of opening its folder
+- Opening the file instead of the folder that holds it
+- Opening a folder the Designer did not get output in
+- Opening a folder with no numbered questions about what is in it in the same reply
+
+---
+
 **Package manager**
 Always use pnpm. Never suggest npm, yarn, npx, or any other package manager.
 

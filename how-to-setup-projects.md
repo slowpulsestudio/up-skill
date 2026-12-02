@@ -53,6 +53,7 @@ platform/python-mac
 platform/python-website
 platform/python-cli
 platform/juce-vst3-plugin
+platform/after-effects
 ```
 
 **Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked. Add or remove any others that apply:**
@@ -76,6 +77,7 @@ workflow/generative-video
 workflow/design-system-gallery
 workflow/juce-ui-rendering
 workflow/vst-midi-synth
+workflow/footage-analysis
 ```
 
 | Skill | When to include |
@@ -86,6 +88,7 @@ workflow/vst-midi-synth
 | `platform/python-website` | Python web app (FastAPI etc.) |
 | `platform/python-cli` | Python local script/CLI tool |
 | `platform/juce-vst3-plugin` | Building a VST3 audio plugin (JUCE/C++) |
+| `platform/after-effects` | After Effects script panel or effect rig (ExtendScript) |
 | `workflow/general` | Core execution rules — pre-checked by default |
 | `workflow/architecture` | General code structure rules — pre-checked by default |
 | `workflow/git` | Source control rules — pre-checked by default |
@@ -104,6 +107,7 @@ workflow/vst-midi-synth
 | `workflow/design-system-gallery` | If the project is a component gallery for a shared design system |
 | `workflow/juce-ui-rendering` | If the project implements Figma artwork as JUCE painting code (building the design system library itself, not consuming it) |
 | `workflow/vst-midi-synth` | If the plugin is a played MIDI instrument (synth) rather than an effect |
+| `workflow/footage-analysis` | If the tool scans footage for coloured or moving regions and draws graphics from them |
 
 ---
 

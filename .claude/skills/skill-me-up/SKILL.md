@@ -47,6 +47,7 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
    - `platform/python-website` — Python web app (FastAPI etc.)
    - `platform/python-cli` — Python local script/CLI tool
    - `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++)
+   - `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
 
 2. **Workflow skills** (multi-select checkboxes; `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` pre-checked as recommended defaults, the rest start unchecked. If `platform/juce-vst3-plugin` was selected in the platform question, also pre-check `workflow/dsp-prototyping`):
    - `workflow/general` — core execution rules (recommended, pre-checked)
@@ -67,6 +68,7 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
    - `workflow/design-system-gallery` — if the project is a component gallery for a shared design system
    - `workflow/juce-ui-rendering` — if the project implements Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
    - `workflow/vst-midi-synth` — if the plugin is a played MIDI instrument (synth) rather than an effect
+   - `workflow/footage-analysis` — if the tool scans footage for coloured or moving regions and draws graphics from them
 
    If no interactive question tool is available, fall back to asking both as plain numbered-list questions in chat, noting `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` as the recommended defaults.
 

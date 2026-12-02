@@ -37,6 +37,7 @@ skills/
         design-system-gallery.md
         juce-ui-rendering.md
         vst-midi-synth.md
+        footage-analysis.md
     platform/
         ios.md
         chrome-extension.md
@@ -46,6 +47,7 @@ skills/
         python-cli.md
         juce-vst3-plugin.md
         juce-vst3-plugin/references/
+        after-effects.md
 ```
 
 Each file should cover **one topic only** and remain reusable across projects. Each starts with frontmatter giving its `load` level and a `description` of when to read it; see [how-to-create-skills.md](how-to-create-skills.md).
@@ -83,6 +85,7 @@ The AI asks real interactive questions (buttons/checkboxes), not plain text:
   platform/python-website
   platform/python-cli
   platform/juce-vst3-plugin
+  platform/after-effects
   ```
 
 - **Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked as recommended defaults. Add or remove any others that apply:**
@@ -106,6 +109,7 @@ The AI asks real interactive questions (buttons/checkboxes), not plain text:
   workflow/design-system-gallery
   workflow/juce-ui-rendering
   workflow/vst-midi-synth
+  workflow/footage-analysis
   ```
 
 See [how-to-setup-projects.md](how-to-setup-projects.md) for the full walkthrough and a skill-by-skill reference table.

@@ -54,6 +54,7 @@ platform/python-website
 platform/python-cli
 platform/juce-vst3-plugin
 platform/after-effects
+platform/max-for-live
 ```
 
 **Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked. Add or remove any others that apply:**
@@ -89,6 +90,7 @@ workflow/footage-analysis
 | `platform/python-cli` | Python local script/CLI tool |
 | `platform/juce-vst3-plugin` | Building a VST3 audio plugin (JUCE/C++) |
 | `platform/after-effects` | After Effects script panel or effect rig (ExtendScript) |
+| `platform/max-for-live` | Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API) |
 | `workflow/general` | Core execution rules — pre-checked by default |
 | `workflow/architecture` | General code structure rules — pre-checked by default |
 | `workflow/git` | Source control rules — pre-checked by default |

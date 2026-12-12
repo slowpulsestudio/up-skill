@@ -48,6 +48,7 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
    - `platform/python-cli` — Python local script/CLI tool
    - `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++)
    - `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
+   - `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API)
 
 2. **Workflow skills** (multi-select checkboxes; `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` pre-checked as recommended defaults, the rest start unchecked. If `platform/juce-vst3-plugin` was selected in the platform question, also pre-check `workflow/dsp-prototyping`):
    - `workflow/general` — core execution rules (recommended, pre-checked)

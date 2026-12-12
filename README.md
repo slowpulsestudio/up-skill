@@ -48,6 +48,7 @@ skills/
         juce-vst3-plugin.md
         juce-vst3-plugin/references/
         after-effects.md
+        max-for-live.md
 ```
 
 Each file should cover **one topic only** and remain reusable across projects. Each starts with frontmatter giving its `load` level and a `description` of when to read it; see [how-to-create-skills.md](how-to-create-skills.md).
@@ -86,6 +87,7 @@ The AI asks real interactive questions (buttons/checkboxes), not plain text:
   platform/python-cli
   platform/juce-vst3-plugin
   platform/after-effects
+  platform/max-for-live
   ```
 
 - **Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked as recommended defaults. Add or remove any others that apply:**

@@ -38,9 +38,17 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
 
 **If `.skills` exists:** read it. It contains a list of skill names, one per line. Skip blank lines and any line starting with `#`.
 
-**If `.skills` does not exist:** ask the user the following as real interactive questions (buttons/checkboxes via your interactive question tool), not plain numbered lists in chat text. Ask the platform question and the workflow question separately, waiting for an answer before the next:
+**If `.skills` does not exist:** ask the questions below in this order and no more than needed: platform, workflow skills, then one plain-chat message for all follow-up values together. Wait for each answer before the next message.
 
-1. **Platform** (single-select — pick exactly one):
+Question rules:
+
+- Free-text answers (URLs, provider names, paths) are never asked with the interactive question tool. Ask them as plain chat messages and wait for the reply.
+- The interactive question tool is only for choices from a fixed list that fits its limit of 4 options per question. Every option must be a real value that goes into `.skills`. Never add options like "I'll paste it", "Skip", "Later" or "Other". The tool already supplies "Other".
+- A list that exceeds 4 options is asked as a plain numbered list in chat. Never truncate it and never split it into made-up groups.
+- Never re-ask a question that has been answered. If an answer is ambiguous or lacks the required data, ask once in plain chat for what is missing, in one short sentence. Do not ask the same question again in the tool.
+- Keep question text short. No hints, no apologies, no instructions about how to use the tool (for example "choose Other and type it").
+
+1. **Platform** (pick exactly one). The list has more than 4 options, so ask it as a plain numbered list in chat and let the user reply with a number or name:
    - `platform/ios` — Swift iOS app
    - `platform/chrome-extension` — Chrome browser extension
    - `platform/python-mac` — Python desktop app for Mac
@@ -50,12 +58,12 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
    - `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
    - `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API)
 
-2. **Workflow skills** (multi-select checkboxes; `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` pre-checked as recommended defaults, the rest start unchecked. If `platform/juce-vst3-plugin` was selected in the platform question, also pre-check `workflow/dsp-prototyping`):
-   - `workflow/general` — core execution rules (recommended, pre-checked)
-   - `workflow/architecture` — general code structure rules (recommended, pre-checked)
-   - `workflow/git` — source control rules (recommended, pre-checked)
-   - `workflow/testing` — testing standards (recommended, pre-checked)
-   - `workflow/docs-style`: writing style rules for human-readable project docs (recommended, pre-checked)
+2. **Workflow skills** (multi-select). Ask it as one plain numbered list in chat with all 19 skills, marking `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` as recommended defaults (also mark `workflow/dsp-prototyping` if `platform/juce-vst3-plugin` was selected). The user replies with numbers or names (for example "1-5, 9"):
+   - `workflow/general` — core execution rules (recommended, default)
+   - `workflow/architecture` — general code structure rules (recommended, default)
+   - `workflow/git` — source control rules (recommended, default)
+   - `workflow/testing` — testing standards (recommended, default)
+   - `workflow/docs-style`: writing style rules for human-readable project docs (recommended, default)
    - `workflow/web-scraper` — if the project scrapes data from websites
    - `workflow/deep-linking` — if the project has tree navigation where every node must be linkable by URL
    - `workflow/prototyping` — if the project builds prototypes for UX research sessions
@@ -64,29 +72,29 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
    - `workflow/vercel-publish` — if the project deploys to Vercel
    - `workflow/vercel-password` — password gate for Vercel preview deployments
    - `workflow/image-generation` — if the project calls an AI image-generation API
-   - `workflow/dsp-prototyping` — if the project involves tuning audio/DSP algorithms before a real-time port (pre-checked when `platform/juce-vst3-plugin` was selected)
+   - `workflow/dsp-prototyping` — if the project involves tuning audio/DSP algorithms before a real-time port (default when `platform/juce-vst3-plugin` was selected)
    - `workflow/generative-video` — if the project renders procedural or generative animation to video files
    - `workflow/design-system-gallery` — if the project is a component gallery for a shared design system
    - `workflow/juce-ui-rendering` — if the project implements Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
    - `workflow/vst-midi-synth` — if the plugin is a played MIDI instrument (synth) rather than an effect
    - `workflow/footage-analysis` — if the tool scans footage for coloured or moving regions and draws graphics from them
 
-   If no interactive question tool is available, fall back to asking both as plain numbered-list questions in chat, noting `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` as the recommended defaults.
+3. **Follow-up values.** Send one plain-chat message that asks for all the values below that apply to the selected skills, together, not one at a time. Skip any for skills that weren't selected:
 
-3. For each of the following selected skills, ask a follow-up question:
-
-   - **`workflow/git`** — *"What is the GitHub repo URL for this project?"*
-   - **`workflow/figma-read-from-mcp`** or **`workflow/figma-write-to-canvas`** — *"What is the Figma file URL for this project?"* Give the user two options:
-     - Paste the URL now — save it to `.figma-url` in the project root
-     - *"I'll paste it in this chat when I have it"* — reply: *"No problem — paste the Figma URL in this chat whenever you're ready and I'll save it to `.figma-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-url`.
+   - **`workflow/git`** — *"What is the GitHub repo URL for this project? Paste it, or say 'skip'."*
+   - **`workflow/figma-read-from-mcp`** or **`workflow/figma-write-to-canvas`** — *"What is the Figma file URL for this project? Paste it, or say 'later'."* Save a pasted URL to `.figma-url` in the project root. On 'later', reply: *"No problem — paste the Figma URL in this chat whenever you're ready and I'll save it to `.figma-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-url`.
    - **`workflow/image-generation`** — *"Which image generation provider does this project use?"* (e.g. OpenAI / DALL·E, Replicate, Stability AI)
-   - **`workflow/generative-video`** — *"What is the Figma link to your reference images?"* Give the user two options:
-     - Paste the link now — save it to `.figma-references-url` in the project root
-     - *"I'll paste it in this chat when I have it"* — reply: *"No problem — paste the Figma link to your reference images in this chat whenever you're ready and I'll save it to `.figma-references-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-references-url`.
+   - **`workflow/generative-video`** — *"What is the Figma link to your reference images? Paste it, or say 'later'."* Save a pasted link to `.figma-references-url` in the project root. On 'later', reply: *"No problem — paste the Figma link to your reference images in this chat whenever you're ready and I'll save it to `.figma-references-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-references-url`.
 
    Only ask one Figma file URL question even if both `workflow/figma-read-from-mcp` and `workflow/figma-write-to-canvas` were selected. The reference images question is separate: always ask it when `workflow/generative-video` is selected, and never write its answer to `.figma-url`. If both answers were deferred and the user later pastes a Figma URL, ask which one it is before saving it.
 
-   Only ask follow-up questions for skills that were selected. Skip any that weren't.
+   If a reply is missing a requested value or is ambiguous, ask once in plain chat, in one short sentence, for only what is missing.
+
+   **A failed response looks like:**
+   - Offering placeholder options such as "I'll paste it", "Skip" or "Later" in the interactive question tool
+   - Splitting the workflow skill list into invented groups, or dropping skills from it
+   - Asking for a URL or other free text through the option tool
+   - Asking the same question twice
 
    Once all questions are answered, write the `.skills` file with the standard comment header followed by the chosen skills, one per line — the selected platform skill first, then the selected workflow skills in the order presented above (so `workflow/general` comes first among them if it's checked):
 
@@ -111,7 +119,8 @@ If `workflow/git` is in the skills list, check whether a git remote is already c
   1. Run `git init` if the folder is not already a git repository
   2. Run `git remote add origin {url}`
   3. Confirm the remote was set successfully before continuing
-- If **no remote is set** and no URL was provided, ask: *"What is the GitHub repo URL for this project?"* then follow the steps above.
+- If **no remote is set** and the user was already asked for the URL in Step 0 and said 'skip', do not ask again; skip this step.
+- If **no remote is set** and the URL was never asked (the run is a refresh, so Step 0 asked nothing), ask once in plain chat: *"What is the GitHub repo URL for this project? Paste it, or say 'skip'."* then follow the steps above.
 
 Do not proceed to the next step until this is resolved.
 

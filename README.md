@@ -60,14 +60,16 @@ Each file should cover **one topic only** and remain reusable across projects. E
 Open your new project's folder in VS Code (an empty folder is fine) and paste this into the chat panel (Copilot or Claude):
 
 ```
-Run `mkdir -p .claude/skills/skill-me-up && curl -sL https://raw.githubusercontent.com/slowpulsestudio/up-skill/main/.claude/skills/skill-me-up/SKILL.md -o .claude/skills/skill-me-up/SKILL.md` in this project. Use curl, not a fetch tool — a fetch tool returns a summary, not the exact file.
+Run `mkdir -p .claude/skills/skill-me-up && curl -sL https://raw.githubusercontent.com/slowpulsestudio/up-skill/main/.claude/skills/skill-me-up/SKILL.md -o .claude/skills/skill-me-up/SKILL.md` in this project. Use curl, not a fetch tool — a fetch tool returns a summary, not the exact file. When it's done, tell me to open a NEW chat and run `/skill-me-up` there. Do not run it in this chat.
 ```
 
 This always pulls the latest version straight from GitHub — no need to clone or copy this repo.
 
+> **⚠️ Stop here and open a new chat before step 2.** Slash commands are only registered when a chat starts. `/skill-me-up` was installed during this chat, so typing it here fails with *"The command isn't registered in this session"*.
+
 ### 2. Run "Skill me up"
 
-Start a new chat, so it picks up the new slash command, and run:
+In a **new chat** (not the one from step 1), run:
 
 ```
 /skill-me-up

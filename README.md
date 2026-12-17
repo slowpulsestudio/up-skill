@@ -77,10 +77,11 @@ In a **new chat** (not the one from step 1), run:
 
 ### 3. Answer the questions
 
-The AI asks real interactive questions (buttons/checkboxes) for every choice from a fixed list, and plain chat questions for typed answers such as URLs. The question box shows 4 options at a time, so the choices come in two rounds:
+The AI asks real interactive questions (buttons/checkboxes) for every choice from a fixed list, and plain chat questions for typed answers such as URLs. The question box shows 4 options at a time, so the choices come in three rounds:
 
-- **Round 1:** project type (App or script, Web, Audio/Video), which recommended skills to leave out, and checkboxes for the Design and Web skills.
-- **Round 2:** the exact platform within the project type you chose (pick exactly one), and checkboxes for the Audio and Visual & AI skills.
+- **Round 1:** project type (App or script, Web, Audio/Video) and which recommended skills to leave out.
+- **Round 2:** the exact platform within the project type (pick exactly one).
+- **Round 3:** checkboxes for the skill groups (Design, Web, Audio, Visual & AI) that fit the platform you chose. For example, an iOS app is only asked about Design skills.
 - `workflow/general` and `workflow/architecture` are always included. `workflow/git`, `workflow/testing` and `workflow/docs-style` are included unless you leave them out.
 
 The platforms:

@@ -36,18 +36,17 @@ This always pulls the latest versions from GitHub, so any improvements made to U
 
 ## Step 3 — Question time
 
-The AI asks every choice from a fixed list as real interactive questions (buttons/checkboxes), and typed answers as plain chat questions. The question box shows 4 options at a time, so the choices come in two rounds:
+The AI asks every choice from a fixed list as real interactive questions (buttons/checkboxes), and typed answers as plain chat questions. The question box shows 4 options at a time, so the choices come in three rounds:
 
 **Round 1**
 1. Project type (single-select): App or script, Web, Audio/Video
 2. Which recommended skills to leave out (`git`, `testing`, `docs-style`; ticking nothing keeps all three)
-3. Design skills (checkboxes)
-4. Web skills (checkboxes)
 
 **Round 2**
-5. The exact platform within the project type (single-select)
-6. Audio skills (checkboxes)
-7. Visual & AI skills (checkboxes)
+3. The exact platform within the project type (single-select)
+
+**Round 3**
+4. Checkboxes for each skill group that fits the platform (see the table below). Groups that don't fit the platform are not asked.
 
 `workflow/general` and `workflow/architecture` are always included and never asked.
 
@@ -71,14 +70,14 @@ platform/after-effects
 platform/max-for-live
 ```
 
-**Optional workflow skills, asked as checkboxes in groups:**
+**Optional workflow skills, asked as checkboxes in groups, only for the platforms each group fits:**
 
-| Group | Skills |
-|---|---|
-| Design | `workflow/figma-read-from-mcp`, `workflow/figma-write-to-canvas`, `workflow/design-system-gallery`, `workflow/prototyping` |
-| Web | `workflow/vercel-publish`, `workflow/vercel-password`, `workflow/web-scraper`, `workflow/deep-linking` |
-| Audio | `workflow/dsp-prototyping`, `workflow/vst-midi-synth`, `workflow/juce-ui-rendering` |
-| Visual & AI | `workflow/image-generation`, `workflow/generative-video`, `workflow/footage-analysis` |
+| Group | Asked for | Skills |
+|---|---|---|
+| Design | `ios`, `python-mac`, `chrome-extension`, `python-website`, `juce-vst3-plugin`, `max-for-live` | `workflow/figma-read-from-mcp`, `workflow/figma-write-to-canvas`, `workflow/design-system-gallery`, `workflow/prototyping` |
+| Web | `python-cli`, `chrome-extension`, `python-website` | `workflow/vercel-publish`, `workflow/vercel-password`, `workflow/web-scraper`, `workflow/deep-linking` |
+| Audio | `juce-vst3-plugin`, `max-for-live` | `workflow/dsp-prototyping`, `workflow/vst-midi-synth`, `workflow/juce-ui-rendering` |
+| Visual & AI | `python-mac`, `python-cli`, `python-website`, `after-effects` | `workflow/image-generation`, `workflow/generative-video`, `workflow/footage-analysis` |
 
 | Skill | When to include |
 |---|---|

@@ -38,7 +38,7 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
 
 **If `.skills` exists:** read it. It contains a list of skill names, one per line. Skip blank lines and any line starting with `#`.
 
-**If `.skills` does not exist:** ask the questions below in this order and no more than needed: platform and workflow skills (two calls of the question tool), then the image provider if it applies, then one plain-chat message for all typed values together. Wait for each answer before the next message.
+**If `.skills` does not exist:** ask the questions below in this order and no more than needed: platform and workflow skills (three calls of the question tool), then the image provider if it applies, then one plain-chat message for all typed values together. Wait for each answer before the next message.
 
 Question rules:
 
@@ -50,21 +50,36 @@ Question rules:
 
 `workflow/general` and `workflow/architecture` are the core rules every project gets, so they are always included and never asked.
 
-**Call 1.** One call with four questions:
+**Call 1.** One call with two questions:
 
 1. **Project type** (single-select, header "Project type"). There are 8 platforms and the tool shows 4 options, so ask the category first. The platform is picked in call 2:
    - **App or script** → `platform/ios` — Swift iOS app; `platform/python-mac` — Python desktop app for Mac; `platform/python-cli` — Python local script/CLI tool
    - **Web** → `platform/chrome-extension` — Chrome browser extension; `platform/python-website` — Python web app (FastAPI etc.)
    - **Audio/Video** → `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++); `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API); `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
 2. **Leave out** (multi-select, header "Leave out", question "Leave out any of these recommended skills?"). Options: `workflow/git` — source control rules; `workflow/testing` — testing standards; `workflow/docs-style` — writing style rules for human-readable project docs. Anything not ticked is included, and ticking nothing keeps all three.
-3. **Design** (multi-select): `workflow/figma-read-from-mcp` — Figma, design → code direction; `workflow/figma-write-to-canvas` — Figma write-to-canvas / code → canvas; `workflow/design-system-gallery` — component gallery for a shared design system; `workflow/prototyping` — prototypes for UX research sessions
-4. **Web** (multi-select): `workflow/vercel-publish` — the project deploys to Vercel; `workflow/vercel-password` — password gate for Vercel preview deployments; `workflow/web-scraper` — scrapes data from websites; `workflow/deep-linking` — tree navigation where every node must be linkable by URL
 
-**Call 2.** One call with up to three questions:
+**Call 2.** One call with one question:
 
-5. **Platform** (single-select, header "Platform"): the platforms in the category chosen in question 1, as listed above.
-6. **Audio** (multi-select): `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port (usually wanted for VST3 plugins); `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; `workflow/juce-ui-rendering` — Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
-7. **Visual & AI** (multi-select): `workflow/image-generation` — calls an AI image-generation API; `workflow/generative-video` — renders procedural or generative animation to video files; `workflow/footage-analysis` — scans footage for coloured or moving regions and draws graphics from them
+3. **Platform** (single-select, header "Platform"): the platforms in the category chosen in question 1, as listed above.
+
+**Call 3.** One call with a multi-select question for each skill group that applies to the chosen platform, using the table below. Ask only those groups, and never a group the platform doesn't list:
+
+| Platform | Groups asked |
+|---|---|
+| `platform/ios` | Design |
+| `platform/python-mac` | Design, Visual & AI |
+| `platform/python-cli` | Web, Visual & AI |
+| `platform/chrome-extension` | Design, Web |
+| `platform/python-website` | Design, Web, Visual & AI |
+| `platform/juce-vst3-plugin` | Design, Audio |
+| `platform/max-for-live` | Design, Audio |
+| `platform/after-effects` | Visual & AI |
+
+The groups, each a multi-select question with the group name as its header:
+- **Design:** `workflow/figma-read-from-mcp` — Figma, design → code direction; `workflow/figma-write-to-canvas` — Figma write-to-canvas / code → canvas; `workflow/design-system-gallery` — component gallery for a shared design system; `workflow/prototyping` — prototypes for UX research sessions
+- **Web:** `workflow/vercel-publish` — the project deploys to Vercel; `workflow/vercel-password` — password gate for Vercel preview deployments; `workflow/web-scraper` — scrapes data from websites; `workflow/deep-linking` — tree navigation where every node must be linkable by URL
+- **Audio:** `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port (usually wanted for VST3 plugins); `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; `workflow/juce-ui-rendering` — Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
+- **Visual & AI:** `workflow/image-generation` — calls an AI image-generation API; `workflow/generative-video` — renders procedural or generative animation to video files; `workflow/footage-analysis` — scans footage for coloured or moving regions and draws graphics from them
 
 The `.skills` order is the selected platform skill first, then the workflow skills in this canonical order, leaving out any that weren't selected: `general`, `architecture`, `git`, `testing`, `docs-style`, `web-scraper`, `deep-linking`, `prototyping`, `figma-read-from-mcp`, `figma-write-to-canvas`, `vercel-publish`, `vercel-password`, `image-generation`, `dsp-prototyping`, `generative-video`, `design-system-gallery`, `juce-ui-rendering`, `vst-midi-synth`, `footage-analysis`.
 
@@ -82,6 +97,7 @@ The `.skills` order is the selected platform skill first, then the workflow skil
    - Asking the platform, workflow skills or image provider as a numbered list in chat instead of with the question tool
    - Offering placeholder options such as "I'll paste it", "Skip", "Later" or "None" in the interactive question tool
    - Dropping a platform or workflow skill because the list was longer than 4
+   - Asking a skill group that the chosen platform doesn't list, such as Audio skills for an iOS app
    - Asking `workflow/general` or `workflow/architecture` as a choice
    - Asking for a URL or other free text through the option tool
    - Asking the same question twice

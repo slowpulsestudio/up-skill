@@ -38,52 +38,40 @@ Check whether a `.skills` file exists in the root of this project. Whichever bra
 
 **If `.skills` exists:** read it. It contains a list of skill names, one per line. Skip blank lines and any line starting with `#`.
 
-**If `.skills` does not exist:** ask the questions below in this order and no more than needed: platform, workflow skills, then one plain-chat message for all follow-up values together. Wait for each answer before the next message.
+**If `.skills` does not exist:** ask the questions below in this order and no more than needed: platform and workflow skills (two calls of the question tool), then the image provider if it applies, then one plain-chat message for all typed values together. Wait for each answer before the next message.
 
 Question rules:
 
-- Free-text answers (URLs, provider names, paths) are never asked with the interactive question tool. Ask them as plain chat messages and wait for the reply.
-- The interactive question tool is only for choices from a fixed list that fits its limit of 4 options per question. Every option must be a real value that goes into `.skills`. Never add options like "I'll paste it", "Skip", "Later" or "Other". The tool already supplies "Other".
-- A list that exceeds 4 options is asked as a plain numbered list in chat. Never truncate it and never split it into made-up groups.
+- Choices from a fixed list are always asked with the interactive question tool (buttons and checkboxes), never as a numbered list in chat. The tool takes 2 to 4 options per question and at most 4 questions per call, so fit the list to that as set out below.
+- Typed answers (URLs, paths) are never asked with the interactive question tool. Ask them as plain chat messages and wait for the reply.
+- Every option in the tool is a real skill name or a real value from the lists below. The only exception is the project type in the platform question, which is a category. Never add options like "I'll paste it", "Skip", "Later", "None" or "Other". The tool already supplies "Other".
 - Never re-ask a question that has been answered. If an answer is ambiguous or lacks the required data, ask once in plain chat for what is missing, in one short sentence. Do not ask the same question again in the tool.
 - Keep question text short. No hints, no apologies, no instructions about how to use the tool (for example "choose Other and type it").
 
-1. **Platform** (pick exactly one). The list has more than 4 options, so ask it as a plain numbered list in chat and let the user reply with a number or name:
-   - `platform/ios` — Swift iOS app
-   - `platform/chrome-extension` — Chrome browser extension
-   - `platform/python-mac` — Python desktop app for Mac
-   - `platform/python-website` — Python web app (FastAPI etc.)
-   - `platform/python-cli` — Python local script/CLI tool
-   - `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++)
-   - `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
-   - `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API)
+`workflow/general` and `workflow/architecture` are the core rules every project gets, so they are always included and never asked.
 
-2. **Workflow skills** (multi-select). Ask it as one plain numbered list in chat with all 19 skills, marking `workflow/general`, `workflow/architecture`, `workflow/git`, `workflow/testing` and `workflow/docs-style` as recommended defaults (also mark `workflow/dsp-prototyping` if `platform/juce-vst3-plugin` was selected). The user replies with numbers or names (for example "1-5, 9"):
-   - `workflow/general` — core execution rules (recommended, default)
-   - `workflow/architecture` — general code structure rules (recommended, default)
-   - `workflow/git` — source control rules (recommended, default)
-   - `workflow/testing` — testing standards (recommended, default)
-   - `workflow/docs-style`: writing style rules for human-readable project docs (recommended, default)
-   - `workflow/web-scraper` — if the project scrapes data from websites
-   - `workflow/deep-linking` — if the project has tree navigation where every node must be linkable by URL
-   - `workflow/prototyping` — if the project builds prototypes for UX research sessions
-   - `workflow/figma-read-from-mcp` — if the project uses Figma (design → code direction)
-   - `workflow/figma-write-to-canvas` — if the project uses Figma write-to-canvas / code → canvas skills
-   - `workflow/vercel-publish` — if the project deploys to Vercel
-   - `workflow/vercel-password` — password gate for Vercel preview deployments
-   - `workflow/image-generation` — if the project calls an AI image-generation API
-   - `workflow/dsp-prototyping` — if the project involves tuning audio/DSP algorithms before a real-time port (default when `platform/juce-vst3-plugin` was selected)
-   - `workflow/generative-video` — if the project renders procedural or generative animation to video files
-   - `workflow/design-system-gallery` — if the project is a component gallery for a shared design system
-   - `workflow/juce-ui-rendering` — if the project implements Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
-   - `workflow/vst-midi-synth` — if the plugin is a played MIDI instrument (synth) rather than an effect
-   - `workflow/footage-analysis` — if the tool scans footage for coloured or moving regions and draws graphics from them
+**Call 1.** One call with four questions:
 
-3. **Follow-up values.** Send one plain-chat message that asks for all the values below that apply to the selected skills, together, not one at a time. Skip any for skills that weren't selected:
+1. **Project type** (single-select, header "Project type"). There are 8 platforms and the tool shows 4 options, so ask the category first. The platform is picked in call 2:
+   - **App or script** → `platform/ios` — Swift iOS app; `platform/python-mac` — Python desktop app for Mac; `platform/python-cli` — Python local script/CLI tool
+   - **Web** → `platform/chrome-extension` — Chrome browser extension; `platform/python-website` — Python web app (FastAPI etc.)
+   - **Audio/Video** → `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++); `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API); `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
+2. **Leave out** (multi-select, header "Leave out", question "Leave out any of these recommended skills?"). Options: `workflow/git` — source control rules; `workflow/testing` — testing standards; `workflow/docs-style` — writing style rules for human-readable project docs. Anything not ticked is included, and ticking nothing keeps all three.
+3. **Design** (multi-select): `workflow/figma-read-from-mcp` — Figma, design → code direction; `workflow/figma-write-to-canvas` — Figma write-to-canvas / code → canvas; `workflow/design-system-gallery` — component gallery for a shared design system; `workflow/prototyping` — prototypes for UX research sessions
+4. **Web** (multi-select): `workflow/vercel-publish` — the project deploys to Vercel; `workflow/vercel-password` — password gate for Vercel preview deployments; `workflow/web-scraper` — scrapes data from websites; `workflow/deep-linking` — tree navigation where every node must be linkable by URL
+
+**Call 2.** One call with up to three questions:
+
+5. **Platform** (single-select, header "Platform"): the platforms in the category chosen in question 1, as listed above.
+6. **Audio** (multi-select): `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port (usually wanted for VST3 plugins); `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; `workflow/juce-ui-rendering` — Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
+7. **Visual & AI** (multi-select): `workflow/image-generation` — calls an AI image-generation API; `workflow/generative-video` — renders procedural or generative animation to video files; `workflow/footage-analysis` — scans footage for coloured or moving regions and draws graphics from them
+
+The `.skills` order is the selected platform skill first, then the workflow skills in this canonical order, leaving out any that weren't selected: `general`, `architecture`, `git`, `testing`, `docs-style`, `web-scraper`, `deep-linking`, `prototyping`, `figma-read-from-mcp`, `figma-write-to-canvas`, `vercel-publish`, `vercel-password`, `image-generation`, `dsp-prototyping`, `generative-video`, `design-system-gallery`, `juce-ui-rendering`, `vst-midi-synth`, `footage-analysis`.
+
+3. **Follow-up values.** If `workflow/image-generation` was selected, first ask the provider with the question tool: one single-select question, header "Provider", options OpenAI (DALL·E / gpt-image), Replicate and Stability AI, and record the answer as the provider. Then send one plain-chat message that asks for all the values below that apply to the selected skills, together, not one at a time. Skip any for skills that weren't selected:
 
    - **`workflow/git`** — *"What is the GitHub repo URL for this project? Paste it, or say 'skip'."*
    - **`workflow/figma-read-from-mcp`** or **`workflow/figma-write-to-canvas`** — *"What is the Figma file URL for this project? Paste it, or say 'later'."* Save a pasted URL to `.figma-url` in the project root. On 'later', reply: *"No problem — paste the Figma URL in this chat whenever you're ready and I'll save it to `.figma-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-url`.
-   - **`workflow/image-generation`** — *"Which image generation provider does this project use?"* (e.g. OpenAI / DALL·E, Replicate, Stability AI)
    - **`workflow/generative-video`** — *"What is the Figma link to your reference images? Paste it, or say 'later'."* Save a pasted link to `.figma-references-url` in the project root. On 'later', reply: *"No problem — paste the Figma link to your reference images in this chat whenever you're ready and I'll save it to `.figma-references-url`."* then continue setup. When the user later pastes a URL starting with `https://www.figma.com/`, write it to `.figma-references-url`.
 
    Only ask one Figma file URL question even if both `workflow/figma-read-from-mcp` and `workflow/figma-write-to-canvas` were selected. The reference images question is separate: always ask it when `workflow/generative-video` is selected, and never write its answer to `.figma-url`. If both answers were deferred and the user later pastes a Figma URL, ask which one it is before saving it.
@@ -91,12 +79,14 @@ Question rules:
    If a reply is missing a requested value or is ambiguous, ask once in plain chat, in one short sentence, for only what is missing.
 
    **A failed response looks like:**
-   - Offering placeholder options such as "I'll paste it", "Skip" or "Later" in the interactive question tool
-   - Splitting the workflow skill list into invented groups, or dropping skills from it
+   - Asking the platform, workflow skills or image provider as a numbered list in chat instead of with the question tool
+   - Offering placeholder options such as "I'll paste it", "Skip", "Later" or "None" in the interactive question tool
+   - Dropping a platform or workflow skill because the list was longer than 4
+   - Asking `workflow/general` or `workflow/architecture` as a choice
    - Asking for a URL or other free text through the option tool
    - Asking the same question twice
 
-   Once all questions are answered, write the `.skills` file with the standard comment header followed by the chosen skills, one per line — the selected platform skill first, then the selected workflow skills in the order presented above (so `workflow/general` comes first among them if it's checked):
+   Once all questions are answered, write the `.skills` file with the standard comment header followed by the chosen skills, one per line — the selected platform skill first, then the workflow skills in the canonical order given above (so `workflow/general` comes first among them):
 
    ```
    # This file is only a pseudo-import list for the Up-Skill mechanism — like a

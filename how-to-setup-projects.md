@@ -36,17 +36,29 @@ This always pulls the latest versions from GitHub, so any improvements made to U
 
 ## Step 3 — Question time
 
-The AI will ask you these as real interactive questions (buttons/checkboxes), not plain text:
-1. What is the project/app name
-2. Which platform this project uses (single-select)
-3. Which workflow skills apply (multi-select checkboxes; `general`, `architecture`, `git`, `testing` and `docs-style` are pre-checked as recommended defaults)
-4. Follow-up questions for specific skills:
-   - **`workflow/git`** — GitHub repo URL
-   - **`workflow/figma-read-from-mcp`** — Figma file URL
-   - **`workflow/image-generation`** — which image generation provider
-   - **`workflow/generative-video`** — Figma link to the reference images, saved to `.figma-references-url`
+The AI asks every choice from a fixed list as real interactive questions (buttons/checkboxes), and typed answers as plain chat questions. The question box shows 4 options at a time, so the choices come in two rounds:
 
-**Platform — pick one:**
+**Round 1**
+1. Project type (single-select): App or script, Web, Audio/Video
+2. Which recommended skills to leave out (`git`, `testing`, `docs-style`; ticking nothing keeps all three)
+3. Design skills (checkboxes)
+4. Web skills (checkboxes)
+
+**Round 2**
+5. The exact platform within the project type (single-select)
+6. Audio skills (checkboxes)
+7. Visual & AI skills (checkboxes)
+
+`workflow/general` and `workflow/architecture` are always included and never asked.
+
+**Follow-ups**
+- **`workflow/image-generation`** — which provider (buttons: OpenAI, Replicate, Stability AI)
+- Then one chat message for any typed values that apply:
+  - **`workflow/git`** — GitHub repo URL
+  - **`workflow/figma-read-from-mcp`** or **`workflow/figma-write-to-canvas`** — Figma file URL
+  - **`workflow/generative-video`** — Figma link to the reference images, saved to `.figma-references-url`
+
+**Platforms — pick one:**
 
 ```
 platform/ios
@@ -59,29 +71,14 @@ platform/after-effects
 platform/max-for-live
 ```
 
-**Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked. Add or remove any others that apply:**
+**Optional workflow skills, asked as checkboxes in groups:**
 
-```
-workflow/general
-workflow/architecture
-workflow/git
-workflow/testing
-workflow/docs-style
-workflow/figma-read-from-mcp
-workflow/figma-write-to-canvas
-workflow/vercel-publish
-workflow/vercel-password
-workflow/image-generation
-workflow/web-scraper
-workflow/deep-linking
-workflow/prototyping
-workflow/dsp-prototyping
-workflow/generative-video
-workflow/design-system-gallery
-workflow/juce-ui-rendering
-workflow/vst-midi-synth
-workflow/footage-analysis
-```
+| Group | Skills |
+|---|---|
+| Design | `workflow/figma-read-from-mcp`, `workflow/figma-write-to-canvas`, `workflow/design-system-gallery`, `workflow/prototyping` |
+| Web | `workflow/vercel-publish`, `workflow/vercel-password`, `workflow/web-scraper`, `workflow/deep-linking` |
+| Audio | `workflow/dsp-prototyping`, `workflow/vst-midi-synth`, `workflow/juce-ui-rendering` |
+| Visual & AI | `workflow/image-generation`, `workflow/generative-video`, `workflow/footage-analysis` |
 
 | Skill | When to include |
 |---|---|
@@ -93,11 +90,11 @@ workflow/footage-analysis
 | `platform/juce-vst3-plugin` | Building a VST3 audio plugin (JUCE/C++) |
 | `platform/after-effects` | After Effects script panel or effect rig (ExtendScript) |
 | `platform/max-for-live` | Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API) |
-| `workflow/general` | Core execution rules — pre-checked by default |
-| `workflow/architecture` | General code structure rules — pre-checked by default |
-| `workflow/git` | Source control rules — pre-checked by default |
-| `workflow/testing` | Testing standards — pre-checked by default |
-| `workflow/docs-style` | Writing style rules for project docs; pre-checked by default |
+| `workflow/general` | Core execution rules — always included |
+| `workflow/architecture` | General code structure rules — always included |
+| `workflow/git` | Source control rules — included unless left out |
+| `workflow/testing` | Testing standards — included unless left out |
+| `workflow/docs-style` | Writing style rules for project docs; included unless left out |
 | `workflow/figma-read-from-mcp` | If the project uses Figma for design (design → code) |
 | `workflow/figma-write-to-canvas` | If the project uses Figma write-to-canvas / code → canvas skills |
 | `workflow/vercel-publish` | If the project deploys to Vercel |

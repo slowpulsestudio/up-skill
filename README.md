@@ -77,44 +77,43 @@ In a **new chat** (not the one from step 1), run:
 
 ### 3. Answer the questions
 
-The AI asks real interactive questions (buttons/checkboxes), not plain text:
+The AI asks real interactive questions (buttons/checkboxes) for every choice from a fixed list, and plain chat questions for typed answers such as URLs. The question box shows 4 options at a time, so the choices come in two rounds:
 
-- **Platform — single-select, pick exactly one:**
+- **Round 1:** project type (App or script, Web, Audio/Video), which recommended skills to leave out, and checkboxes for the Design and Web skills.
+- **Round 2:** the exact platform within the project type you chose (pick exactly one), and checkboxes for the Audio and Visual & AI skills.
+- `workflow/general` and `workflow/architecture` are always included. `workflow/git`, `workflow/testing` and `workflow/docs-style` are included unless you leave them out.
 
-  ```
-  platform/ios
-  platform/chrome-extension
-  platform/python-mac
-  platform/python-website
-  platform/python-cli
-  platform/juce-vst3-plugin
-  platform/after-effects
-  platform/max-for-live
-  ```
+The platforms:
 
-- **Workflow: multi-select checkboxes, `general`/`architecture`/`git`/`testing`/`docs-style` pre-checked as recommended defaults. Add or remove any others that apply:**
+```
+platform/ios
+platform/chrome-extension
+platform/python-mac
+platform/python-website
+platform/python-cli
+platform/juce-vst3-plugin
+platform/after-effects
+platform/max-for-live
+```
 
-  ```
-  workflow/general
-  workflow/architecture
-  workflow/git
-  workflow/testing
-  workflow/docs-style
-  workflow/figma-read-from-mcp
-  workflow/figma-write-to-canvas
-  workflow/vercel-publish
-  workflow/vercel-password
-  workflow/image-generation
-  workflow/web-scraper
-  workflow/deep-linking
-  workflow/prototyping
-  workflow/dsp-prototyping
-  workflow/generative-video
-  workflow/design-system-gallery
-  workflow/juce-ui-rendering
-  workflow/vst-midi-synth
-  workflow/footage-analysis
-  ```
+The optional workflow skills:
+
+```
+workflow/figma-read-from-mcp
+workflow/figma-write-to-canvas
+workflow/design-system-gallery
+workflow/prototyping
+workflow/vercel-publish
+workflow/vercel-password
+workflow/web-scraper
+workflow/deep-linking
+workflow/dsp-prototyping
+workflow/vst-midi-synth
+workflow/juce-ui-rendering
+workflow/image-generation
+workflow/generative-video
+workflow/footage-analysis
+```
 
 See [how-to-setup-projects.md](how-to-setup-projects.md) for the full walkthrough and a skill-by-skill reference table.
 
@@ -132,7 +131,7 @@ It removes the old prompt files, installs the new `/skill-me-up` and rebuilds th
 
 For each project:
 
-1. From `skills/workflow/`, pick via a multi-select checklist; `general.md`, `architecture.md`, `git.md`, `testing.md` and `docs-style.md` are pre-checked as recommended defaults. Add or remove any others that apply.
+1. From `skills/workflow/`, `general.md` and `architecture.md` are always included, and `git.md`, `testing.md` and `docs-style.md` are included unless you leave them out. Tick any others that apply in the checkbox questions.
 2. From `skills/platform/`, pick **exactly one** via a single-select question to match the project's platform (e.g. `ios.md` for an iOS app, `python-mac.md` for a Mac desktop app). Never include more than one platform skill.
 3. Write the `load: always` skills in full, plus an index of the rest, into the marked Up-Skill section at the top of `AGENTS.md`.
 4. Install every `load: on-demand` skill, with its `references/` folder, into `.claude/skills/upskill-{category}-{name}/`.

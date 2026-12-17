@@ -79,10 +79,10 @@ In a **new chat** (not the one from step 1), run:
 
 The AI asks real interactive questions (buttons/checkboxes) for every choice from a fixed list, and plain chat questions for typed answers such as URLs. The question box shows 4 options at a time, so the choices come in three rounds:
 
-- **Round 1:** project type (App or script, Web, Audio/Video) and which recommended skills to leave out.
-- **Round 2:** the exact platform within the project type (pick exactly one).
-- **Round 3:** checkboxes for the skill groups (Design, Web, Audio, Visual & AI) that fit the platform you chose. For example, an iOS app is only asked about Design skills.
-- `workflow/general` and `workflow/architecture` are always included. `workflow/git`, `workflow/testing` and `workflow/docs-style` are included unless you leave them out.
+- **Round 1:** project type (App or script, Web, Audio/Video).
+- **Round 2:** the exact platform within the project type (pick exactly one), and which of the recommended skills (`git`, `testing`, `docs-style`) you want.
+- **Round 3:** checkboxes for the skill groups (Design, Web, Audio, Visual & AI) that fit the platform you chose. For example, an iOS app is only asked about Design skills. A group with more than 3 skills is split into two questions, and every checkbox question has a "None" option.
+- `workflow/general` and `workflow/architecture` are always included. `workflow/git`, `workflow/testing` and `workflow/docs-style` are included when you tick them.
 
 The platforms:
 
@@ -132,7 +132,7 @@ It removes the old prompt files, installs the new `/skill-me-up` and rebuilds th
 
 For each project:
 
-1. From `skills/workflow/`, `general.md` and `architecture.md` are always included, and `git.md`, `testing.md` and `docs-style.md` are included unless you leave them out. Tick any others that apply in the checkbox questions.
+1. From `skills/workflow/`, `general.md` and `architecture.md` are always included, and `git.md`, `testing.md` and `docs-style.md` are included when you tick them. Tick any others that apply in the checkbox questions.
 2. From `skills/platform/`, pick **exactly one** via a single-select question to match the project's platform (e.g. `ios.md` for an iOS app, `python-mac.md` for a Mac desktop app). Never include more than one platform skill.
 3. Write the `load: always` skills in full, plus an index of the rest, into the marked Up-Skill section at the top of `AGENTS.md`.
 4. Install every `load: on-demand` skill, with its `references/` folder, into `.claude/skills/upskill-{category}-{name}/`.

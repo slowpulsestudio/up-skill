@@ -40,13 +40,13 @@ The AI asks every choice from a fixed list as real interactive questions (button
 
 **Round 1**
 1. Project type (single-select): App or script, Web, Audio/Video
-2. Which recommended skills to leave out (`git`, `testing`, `docs-style`; ticking nothing keeps all three)
 
 **Round 2**
-3. The exact platform within the project type (single-select)
+2. The exact platform within the project type (single-select)
+3. Which recommended skills you want (`git`, `testing`, `docs-style`; tick the ones to include)
 
 **Round 3**
-4. Checkboxes for each skill group that fits the platform (see the table below). Groups that don't fit the platform are not asked.
+4. Checkboxes for each skill group that fits the platform (see the table below), each with a "None" option. A group with more than 3 skills is split into two questions, and if more than 4 questions apply they continue in a further round. Groups that don't fit the platform are not asked.
 
 `workflow/general` and `workflow/architecture` are always included and never asked.
 
@@ -74,9 +74,9 @@ platform/max-for-live
 
 | Group | Asked for | Skills |
 |---|---|---|
-| Design | `ios`, `python-mac`, `chrome-extension`, `python-website`, `juce-vst3-plugin`, `max-for-live` | `workflow/figma-read-from-mcp`, `workflow/figma-write-to-canvas`, `workflow/design-system-gallery`, `workflow/prototyping` |
-| Web | `python-cli`, `chrome-extension`, `python-website` | `workflow/vercel-publish`, `workflow/vercel-password`, `workflow/web-scraper`, `workflow/deep-linking` |
-| Audio | `juce-vst3-plugin`, `max-for-live` | `workflow/dsp-prototyping`, `workflow/vst-midi-synth`, `workflow/juce-ui-rendering` |
+| Design (two questions: Figma, Design) | `ios`, `python-mac`, `chrome-extension`, `python-website`, `juce-vst3-plugin`, `max-for-live` | `workflow/figma-read-from-mcp`, `workflow/figma-write-to-canvas`, `workflow/design-system-gallery`, `workflow/prototyping` |
+| Web (two questions: Deploy, Web) | `python-cli`, `chrome-extension`, `python-website` | `workflow/vercel-publish`, `workflow/vercel-password`, `workflow/web-scraper`, `workflow/deep-linking` |
+| Audio | `juce-vst3-plugin` (all three), `max-for-live` (all but `juce-ui-rendering`) | `workflow/dsp-prototyping`, `workflow/vst-midi-synth`, `workflow/juce-ui-rendering` |
 | Visual & AI | `python-mac`, `python-cli`, `python-website`, `after-effects` | `workflow/image-generation`, `workflow/generative-video`, `workflow/footage-analysis` |
 
 | Skill | When to include |
@@ -91,9 +91,9 @@ platform/max-for-live
 | `platform/max-for-live` | Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API) |
 | `workflow/general` | Core execution rules — always included |
 | `workflow/architecture` | General code structure rules — always included |
-| `workflow/git` | Source control rules — included unless left out |
-| `workflow/testing` | Testing standards — included unless left out |
-| `workflow/docs-style` | Writing style rules for project docs; included unless left out |
+| `workflow/git` | Source control rules — included when ticked |
+| `workflow/testing` | Testing standards — included when ticked |
+| `workflow/docs-style` | Writing style rules for project docs; included when ticked |
 | `workflow/figma-read-from-mcp` | If the project uses Figma for design (design → code) |
 | `workflow/figma-write-to-canvas` | If the project uses Figma write-to-canvas / code → canvas skills |
 | `workflow/vercel-publish` | If the project deploys to Vercel |

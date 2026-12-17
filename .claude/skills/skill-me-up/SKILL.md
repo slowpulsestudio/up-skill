@@ -44,27 +44,28 @@ Question rules:
 
 - Choices from a fixed list are always asked with the interactive question tool (buttons and checkboxes), never as a numbered list in chat. The tool takes 2 to 4 options per question and at most 4 questions per call, so fit the list to that as set out below.
 - Typed answers (URLs, paths) are never asked with the interactive question tool. Ask them as plain chat messages and wait for the reply.
-- Every option in the tool is a real skill name or a real value from the lists below. The only exception is the project type in the platform question, which is a category. Never add options like "I'll paste it", "Skip", "Later", "None" or "Other". The tool already supplies "Other".
+- Every option in the tool is a real skill name or a real value from the lists below, with two exceptions: the project type in the platform question, which is a category, and the "None" option on every multi-select question. Never add options like "I'll paste it", "Skip" or "Later". Never add "Other": the tool already supplies it.
+- Every multi-select question ends with a "None" option, so nothing is a forced choice. Choosing "None" means nothing from that question. If "None" is ticked together with other options, ignore "None". Because "None" counts toward the limit of 4, a multi-select question lists at most 3 real options. When a group has more skills than that, split it into more questions, each with its own "None", rather than moving skills between groups. Single-select questions have no "None", since one answer is required.
 - Never re-ask a question that has been answered. If an answer is ambiguous or lacks the required data, ask once in plain chat for what is missing, in one short sentence. Do not ask the same question again in the tool.
 - Keep question text short. No hints, no apologies, no instructions about how to use the tool (for example "choose Other and type it").
 
 `workflow/general` and `workflow/architecture` are the core rules every project gets, so they are always included and never asked.
 
-**Call 1.** One call with two questions:
+**Call 1.** One call with one question:
 
-1. **Project type** (single-select, header "Project type"). There are 8 platforms and the tool shows 4 options, so ask the category first. The platform is picked in call 2:
+1. **Project type** (single-select, header "Project type"). There are 8 platforms and the tool shows 4 options, so ask the category first:
    - **App or script** → `platform/ios` — Swift iOS app; `platform/python-mac` — Python desktop app for Mac; `platform/python-cli` — Python local script/CLI tool
    - **Web** → `platform/chrome-extension` — Chrome browser extension; `platform/python-website` — Python web app (FastAPI etc.)
    - **Audio/Video** → `platform/juce-vst3-plugin` — Building a VST3 audio plugin (JUCE/C++); `platform/max-for-live` — Ableton Max for Live device (Max/MSP, Gen~, MIDI or Live API); `platform/after-effects` — After Effects script panel or effect rig (ExtendScript)
-2. **Leave out** (multi-select, header "Leave out", question "Leave out any of these recommended skills?"). Options: `workflow/git` — source control rules; `workflow/testing` — testing standards; `workflow/docs-style` — writing style rules for human-readable project docs. Anything not ticked is included, and ticking nothing keeps all three.
 
-**Call 2.** One call with one question:
+**Call 2.** One call with two questions, asked straight after the project type:
 
-3. **Platform** (single-select, header "Platform"): the platforms in the category chosen in question 1, as listed above.
+2. **Platform** (single-select, header "Platform"): the platforms in the category chosen in question 1, as listed above.
+3. **Recommended** (multi-select, header "Recommended", question "Which recommended skills do you want?"). Options: `workflow/git` — source control rules; `workflow/testing` — testing standards; `workflow/docs-style` — writing style rules for human-readable project docs; None. Ticked skills are included, exactly like every other question. Never phrase a question so that ticking means excluding.
 
-**Call 3.** One call with a multi-select question for each skill group that applies to the chosen platform, using the table below. Ask only those groups, and never a group the platform doesn't list:
+**Call 3.** One call with a multi-select question for each skill question that applies to the chosen platform, using the table below, each ending with a "None" option. Ask only those, and never one the platform doesn't list. The tool takes 4 questions per call, so if more than 4 apply, ask the first 4 in call 3 and the rest in a call 4:
 
-| Platform | Groups asked |
+| Platform | Question groups asked |
 |---|---|
 | `platform/ios` | Design |
 | `platform/python-mac` | Design, Visual & AI |
@@ -75,11 +76,17 @@ Question rules:
 | `platform/max-for-live` | Design, Audio |
 | `platform/after-effects` | Visual & AI |
 
-The groups, each a multi-select question with the group name as its header:
-- **Design:** `workflow/figma-read-from-mcp` — Figma, design → code direction; `workflow/figma-write-to-canvas` — Figma write-to-canvas / code → canvas; `workflow/design-system-gallery` — component gallery for a shared design system; `workflow/prototyping` — prototypes for UX research sessions
-- **Web:** `workflow/vercel-publish` — the project deploys to Vercel; `workflow/vercel-password` — password gate for Vercel preview deployments; `workflow/web-scraper` — scrapes data from websites; `workflow/deep-linking` — tree navigation where every node must be linkable by URL
-- **Audio:** `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port (usually wanted for VST3 plugins); `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; `workflow/juce-ui-rendering` — Figma artwork as JUCE painting code (building the design system library itself, not consuming it)
-- **Visual & AI:** `workflow/image-generation` — calls an AI image-generation API; `workflow/generative-video` — renders procedural or generative animation to video files; `workflow/footage-analysis` — scans footage for coloured or moving regions and draws graphics from them
+The groups. Design and Web have 4 skills each, so each is asked as two questions. Every question has the header shown:
+- **Design**, asked as two questions:
+  - Header "Figma": `workflow/figma-read-from-mcp` — Figma, design → code direction; `workflow/figma-write-to-canvas` — Figma write-to-canvas / code → canvas; None
+  - Header "Design": `workflow/design-system-gallery` — component gallery for a shared design system; `workflow/prototyping` — prototypes for UX research sessions; None
+- **Web**, asked as two questions:
+  - Header "Deploy": `workflow/vercel-publish` — the project deploys to Vercel; `workflow/vercel-password` — password gate for Vercel preview deployments; None
+  - Header "Web": `workflow/web-scraper` — scrapes data from websites; `workflow/deep-linking` — tree navigation where every node must be linkable by URL; None
+- **Audio**, header "Audio", with the options depending on the platform:
+  - `platform/juce-vst3-plugin`: `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port; `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; `workflow/juce-ui-rendering` — Figma artwork as JUCE painting code (building the design system library itself, not consuming it); None
+  - `platform/max-for-live`: `workflow/dsp-prototyping` — tuning audio/DSP algorithms before a real-time port; `workflow/vst-midi-synth` — a played MIDI instrument (synth) rather than an effect; None. `workflow/juce-ui-rendering` is JUCE only, so never show it for Max for Live.
+- **Visual & AI**, header "Visual & AI": `workflow/image-generation` — calls an AI image-generation API; `workflow/generative-video` — renders procedural or generative animation to video files; `workflow/footage-analysis` — scans footage for coloured or moving regions and draws graphics from them; None
 
 The `.skills` order is the selected platform skill first, then the workflow skills in this canonical order, leaving out any that weren't selected: `general`, `architecture`, `git`, `testing`, `docs-style`, `web-scraper`, `deep-linking`, `prototyping`, `figma-read-from-mcp`, `figma-write-to-canvas`, `vercel-publish`, `vercel-password`, `image-generation`, `dsp-prototyping`, `generative-video`, `design-system-gallery`, `juce-ui-rendering`, `vst-midi-synth`, `footage-analysis`.
 
@@ -95,9 +102,14 @@ The `.skills` order is the selected platform skill first, then the workflow skil
 
    **A failed response looks like:**
    - Asking the platform, workflow skills or image provider as a numbered list in chat instead of with the question tool
-   - Offering placeholder options such as "I'll paste it", "Skip", "Later" or "None" in the interactive question tool
+   - Offering placeholder options such as "I'll paste it", "Skip" or "Later" in the interactive question tool
+   - A multi-select question with no "None" option, or with 4 real options so that "None" doesn't fit
+   - Moving skills between groups to make room instead of splitting the question
    - Dropping a platform or workflow skill because the list was longer than 4
    - Asking a skill group that the chosen platform doesn't list, such as Audio skills for an iOS app
+   - Asking the platform later than call 2
+   - A question where ticking an option excludes it, such as "Leave out any of these?"
+   - Showing `workflow/juce-ui-rendering` for any platform other than `platform/juce-vst3-plugin`
    - Asking `workflow/general` or `workflow/architecture` as a choice
    - Asking for a URL or other free text through the option tool
    - Asking the same question twice
